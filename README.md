@@ -7,6 +7,7 @@ Official Python and JavaScript clients for **[MarketAPI](https://app.marketapi.a
 - Tick history
 - A searchable list of every ticker, with market hours
 - A live WebSocket stream
+- An **on-chain price oracle**: signed forex, gold, index and stock prices your smart contracts verify on-chain
 - **Free tier**: no credit card, start in a minute
 
 👉 **Website:** https://app.marketapi.app  
@@ -66,6 +67,21 @@ More in [javascript/README.md](javascript/README.md). Keep your API key on your 
 curl "https://api.marketapi.app/v1/free/prices/latest?symbols=EURUSD,XAUUSD"
 ```
 
+## On-chain price oracle (smart contracts)
+
+Bring forex, gold, index and stock prices into your smart contracts, for RWA, tokenized assets and DeFi.
+
+1. Your backend fetches a signed price report: `GET https://api.marketapi.app/v1/oracle/report?symbols=XAUUSD&chain_id=10` (API key with the `read:oracle` scope).
+2. Your transaction passes the report to our verifier contract, which checks the EIP-712 signature, expiry, chain and circuit breaker.
+3. Your contract reads the verified price with a freshness check (`getPriceNoOlderThan`).
+
+- **Market status** in every report (OPEN, CLOSED, HALTED), so a closing price never passes as live
+- **Circuit breakers** per feed: abnormal jumps are never stored
+- **Chainlink-compatible** read interface
+- Live on **Optimism**; feeds in demand are also pushed on-chain and free to read
+
+Docs, feed IDs and contract addresses: https://app.marketapi.app/docs/oracle · Overview: https://app.marketapi.app/oracle
+
 ## Errors and limits
 
 Both clients raise `MarketAPIError` with `status`, `code`, `detail` and the request ID. Rate limits and temporary server errors are retried automatically. Plans and limits: https://app.marketapi.app/pricing
@@ -73,6 +89,7 @@ Both clients raise `MarketAPIError` with `status`, `code`, `detail` and the requ
 ## Links
 
 - Live prices and charts: https://app.marketapi.app/prices
+- On-chain oracle: https://app.marketapi.app/oracle
 - Learn technical analysis: https://app.marketapi.app/learn
 - Blog: https://app.marketapi.app/blog
 - Support: https://app.marketapi.app/contact
