@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "marketapi"
+version = "1.0.0"
+description = "Python client for the Market Data API: real-time and historical forex, metals, indices and stock prices"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+keywords = ["market data", "forex api", "stock price api", "ohlc", "real-time prices", "historical data"]
+optional-dependencies = {stream = ["websockets>=12"]}
+
+[tool.setuptools]
+py-modules = ["marketapi"]
