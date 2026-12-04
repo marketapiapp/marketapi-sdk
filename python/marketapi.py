@@ -15,7 +15,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-__version__ = "1.0.0"
+__version__ = "1.1.0"
 DEFAULT_BASE = "https://api.marketapi.app/v1"
 
 
@@ -102,11 +102,51 @@ class MarketAPI:
     def account(self) -> dict:
         return self.get("/account")
 
+    def calendar(self, start="today", end=None, countries=None, importance: int | None = None, fields=None,
+                 limit: int = 500):
+        """Economic calendar releases (when offered; credits per record). start/end: YYYY-MM-DD, a date, or
+        "yesterday" / "today" / "tomorrow"; importance: the lowest wanted (3 = high only)."""
+        day = lambda d: d.isoformat() if hasattr(d, "isoformat") else d  # noqa: E731
+        return self._pages("/calendar", {"from": day(start), "to": day(end) if end else None,
+                                         "country": ",".join(countries) if countries else None,
+                                         "importance": importance, "fields": ",".join(fields) if fields else None,
+                                         "limit": limit})
+
+    def indicators(self) -> list[dict]:
+        """Technical indicators offered (when offered), with their parameters and defaults. Free."""
+        return self.get("/indicators")["data"]
+
+    def indicator(self, symbol: str, timeframe: str, id: str, limit: int = 100, until=None, **params) -> dict:
+        """One indicator's values per candle, as the charts draw them (when offered; credits per 1,000 candles),
+        e.g. api.indicator("EURUSD", "H1", "rsi", period=14)["data"]. Parameters by key: see indicators()."""
+        return self.get("/indicator", {**params, "symbol": symbol, "timeframe": timeframe, "id": id, "limit": limit,
+                                       "until": _iso(until) if until is not None else None})
+
+    def screener(self, market=None, symbols=None, trend: str | None = None, sort: str | None = None,
+                 limit: int = 100, **filters):
+        """Screener figures for every ticker (when offered; credits per ticker returned), all pages. Filters:
+        min_<figure>= / max_<figure>=, e.g. api.screener(market=["Forex"], min_rsi_d1=70, sort="-change_1d")."""
+        return self._pages("/screener", {**filters, "market": market, "symbols": symbols, "trend": trend,
+                                         "sort": sort, "limit": limit})
+
+    def fundamentals(self, symbol: str, period: str = "annual", statement: str | None = None, limit: int = 5) -> dict:
+        """A company's statements (when offered; credits per call): income, balance and cash flow, newest last."""
+        return self.get("/fundamentals", {"symbol": symbol, "period": period, "statement": statement, "limit": limit})
+
+    def company(self, symbol: str) -> dict:
+        """A company's reference data and latest filings (when offered; credits per call)."""
+        return self.get("/company", {"symbol": symbol})
+
+    def valuation(self, symbol: str) -> dict:
+        """The cash-flow (DCF) fair value, gap and verdict at the live price (when offered; credits per call)."""
+        return self.get("/valuation", {"symbol": symbol})
+
     def free_latest(self, symbols) -> list[dict]:
         return self.get("/free/prices/latest", {"symbols": list(symbols)}, auth=False)["data"]
 
-    async def stream(self, symbols):
-        """Async generator of quote messages: async for q in api.stream(["EURUSD"]): ..."""
+    async def stream(self, symbols, bars=None):
+        """Async generator of quote messages: async for q in api.stream(["EURUSD"]): ...
+        bars=["M1"]: live candles too (when offered); they arrive as messages with "type": "bar"."""
         import websockets  # pip install websockets
         url = self.base_url.replace("https://", "wss://").replace("http://", "ws://") + "/stream"
         hdr = {"Authorization": f"Bearer {self.api_key}"}
@@ -117,10 +157,14 @@ class MarketAPI:
         # websockets 14+ calls it additional_headers; older versions extra_headers
         opts = {"additional_headers": hdr} if new_api else {"extra_headers": hdr}
         async with websockets.connect(url, **opts) as ws:
-            await ws.send(json.dumps({"action": "subscribe", "symbols": list(symbols)}))
+            await ws.send(json.dumps({"action": "subscribe", "symbols": list(symbols),
+                                      **({"bars": list(bars)} if bars else {})}))
             async for raw in ws:
                 msg = json.loads(raw)
-                if msg.get("type") == "quote":
-                    yield msg
+                for m in msg["data"] if msg.get("type") == "batch" else [msg]:
+                    if m.get("type") in ("quote", "bar"):
+                        yield m
+                if msg.get("type") in ("quote", "bar", "batch"):
+                    continue
                 elif msg.get("type") == "error":
                     raise MarketAPIError(400, msg.get("code", "stream_error"), msg.get("detail", ""))

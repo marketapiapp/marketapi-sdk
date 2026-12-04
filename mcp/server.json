@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.YOUR-GITHUB-USERNAME/marketapi",
+  "title": "MarketAPI",
+  "description": "Live and historical prices for forex, metals, indices, stocks and crypto, indicators, screener, economic calendar and fundamentals.",
+  "version": "1.1.0",
+  "websiteUrl": "https://app.marketapi.app/docs#mcp",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.marketapi.app/v1/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer followed by your MarketAPI key (free account: https://app.marketapi.app/signup)",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

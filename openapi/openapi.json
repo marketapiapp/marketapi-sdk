@@ -1,0 +1,2159 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Market Data API",
+    "version": "1.1.0",
+    "description": "Real-time and historical prices for forex, metals, indices, stocks and crypto, plus technical indicators, a screener, the economic calendar and company fundamentals. Docs: https://app.marketapi.app/docs"
+  },
+  "servers": [
+    {
+      "url": "https://api.marketapi.app/v1"
+    }
+  ],
+  "paths": {
+    "/status": {
+      "get": {
+        "summary": "Service status",
+        "tags": [
+          "General"
+        ],
+        "parameters": [],
+        "description": "Billing: free. No API key needed.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "example": {
+                  "status": "ok"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error (RFC 9457 problem details)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/openapi.json": {
+      "get": {
+        "summary": "This API description (OpenAPI 3.1)",
+        "tags": [
+          "General"
+        ],
+        "parameters": [],
+        "description": "Billing: free. No API key needed.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "example": {
+                  "openapi": "3.1.0"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error (RFC 9457 problem details)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/postman.json": {
+      "get": {
+        "summary": "Postman collection",
+        "tags": [
+          "General"
+        ],
+        "parameters": [],
+        "description": "Billing: free. No API key needed.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "example": {
+                  "info": {
+                    "name": "Market Data API"
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error (RFC 9457 problem details)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/account": {
+      "get": {
+        "summary": "Your balance, plan and limits",
+        "tags": [
+          "General"
+        ],
+        "parameters": [],
+        "description": "Billing: free. Any valid API key.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "example": {
+                  "balance_usd": "12.50"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error (RFC 9457 problem details)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/cost-preview": {
+      "get": {
+        "summary": "Credits a request would cost",
+        "tags": [
+          "General"
+        ],
+        "parameters": [
+          {
+            "name": "endpoint",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "bars"
+          },
+          {
+            "name": "symbol",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "One symbol.",
+            "example": "EURUSD"
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "description": "Start (UTC), ISO 8601 or epoch milliseconds.",
+            "example": "2026-09-01T00:00:00Z"
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "description": "End (UTC), exclusive.",
+            "example": "2026-09-02T00:00:00Z"
+          }
+        ],
+        "description": "Billing: free. Any valid API key.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "example": {
+                  "credits": 1
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error (RFC 9457 problem details)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/symbols": {
+      "get": {
+        "summary": "Search the symbol list",
+        "tags": [
+          "Symbols"
+        ],
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "example": "EUR"
+          },
+          {
+            "name": "asset_class",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "example": "forex"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10000
+            },
+            "description": "Rows per page (default 1000)."
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Value of next_cursor from the previous page."
+          }
+        ],
+        "description": "Billing: free. Key scope: `read:symbols`.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": [
+                    {
+                      "symbol": "EURUSD",
+                      "description": "Euro vs US Dollar"
+                    }
+                  ],
+                  "next_cursor": null
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error (RFC 9457 problem details)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/symbols/{canonical}": {
+      "get": {
+        "summary": "One symbol's specification",
+        "tags": [
+          "Symbols"
+        ],
+        "parameters": [
+          {
+            "name": "canonical",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "EURUSD"
+          }
+        ],
+        "description": "Billing: free. Key scope: `read:metadata`.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "example": {
+                  "symbol": "EURUSD",
+                  "digits": 5
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error (RFC 9457 problem details)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/symbols/{canonical}/properties/history": {
+      "get": {
+        "summary": "Specification change history",
+        "tags": [
+          "Symbols"
+        ],
+        "parameters": [
+          {
+            "name": "canonical",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "EURUSD"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10000
+            },
+            "description": "Rows per page (default 1000)."
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Value of next_cursor from the previous page."
+          }
+        ],
+        "description": "Billing: free. Key scope: `read:metadata`.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": [],
+                  "next_cursor": null
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error (RFC 9457 problem details)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/market-status": {
+      "get": {
+        "summary": "Market status per symbol",
+        "tags": [
+          "Prices"
+        ],
+        "parameters": [
+          {
+            "name": "symbols",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Comma-separated symbols, e.g. EURUSD,XAUUSD (up to 100).",
+            "example": "EURUSD,XAUUSD"
+          }
+        ],
+        "description": "Billing: free. Key scope: `read:latest`.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": [
+                    {
+                      "symbol": "EURUSD",
+                      "status": "LIVE"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error (RFC 9457 problem details)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/prices/latest": {
+      "get": {
+        "summary": "Latest bid/ask",
+        "tags": [
+          "Prices"
+        ],
+        "parameters": [
+          {
+            "name": "symbols",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Comma-separated symbols, e.g. EURUSD,XAUUSD (up to 100).",
+            "example": "EURUSD,XAUUSD"
+          },
+          {
+            "name": "require_live",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            },
+            "description": "Only LIVE prices; others are listed under not_live and not billed."
+          }
+        ],
+        "description": "Billing: 1 credit per symbol returned. Key scope: `read:latest`.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": [
+                    {
+                      "symbol": "EURUSD",
+                      "bid": "1.12946",
+                      "ask": "1.12967",
+                      "last": null,
+                      "time": "2026-10-05T09:15:42.381Z",
+                      "status": "LIVE"
+                    }
+                  ],
+                  "not_live": [],
+                  "unknown": []
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error (RFC 9457 problem details)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/bars": {
+      "get": {
+        "summary": "Historical OHLC candles",
+        "tags": [
+          "History"
+        ],
+        "parameters": [
+          {
+            "name": "symbol",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "One symbol.",
+            "example": "EURUSD"
+          },
+          {
+            "name": "timeframe",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "M1",
+                "M2",
+                "M3",
+                "M4",
+                "M5",
+                "M6",
+                "M10",
+                "M12",
+                "M15",
+                "M20",
+                "M30",
+                "H1",
+                "H2",
+                "H3",
+                "H4",
+                "H6",
+                "H8",
+                "H12",
+                "D1",
+                "W1",
+                "MN1"
+              ]
+            },
+            "example": "H1"
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "description": "Start (UTC), ISO 8601 or epoch milliseconds.",
+            "example": "2026-09-01T00:00:00Z"
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "description": "End (UTC), exclusive.",
+            "example": "2026-09-02T00:00:00Z"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10000
+            },
+            "description": "Rows per page (default 1000)."
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Value of next_cursor from the previous page."
+          }
+        ],
+        "description": "Billing: credits per block of rows. Key scope: `read:ohlcv`.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "example": {
+                  "symbol": "EURUSD",
+                  "timeframe": "H1",
+                  "data": [
+                    {
+                      "time": "2026-09-01T00:00:00Z",
+                      "open": "1.10012",
+                      "high": "1.10087",
+                      "low": "1.09965",
+                      "close": "1.10041",
+                      "tick_volume": 1834,
+                      "spread": 2,
+                      "complete": true
+                    }
+                  ],
+                  "next_cursor": null
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error (RFC 9457 problem details)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/ticks": {
+      "get": {
+        "summary": "Historical ticks",
+        "tags": [
+          "History"
+        ],
+        "parameters": [
+          {
+            "name": "symbol",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "One symbol.",
+            "example": "EURUSD"
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "description": "Start (UTC), ISO 8601 or epoch milliseconds.",
+            "example": "2026-09-01T00:00:00Z"
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "description": "End (UTC), exclusive.",
+            "example": "2026-09-02T00:00:00Z"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10000
+            },
+            "description": "Rows per page (default 1000)."
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Value of next_cursor from the previous page."
+          }
+        ],
+        "description": "Billing: credits per block of rows. Key scope: `read:history`.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "example": {
+                  "symbol": "EURUSD",
+                  "data": [
+                    {
+                      "time": "2026-09-01T10:00:00.120Z",
+                      "bid": "1.10012",
+                      "ask": "1.10031"
+                    }
+                  ],
+                  "next_cursor": null
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error (RFC 9457 problem details)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/patterns/stats": {
+      "get": {
+        "summary": "Pattern strategy statistics",
+        "tags": [
+          "Analytics"
+        ],
+        "parameters": [
+          {
+            "name": "symbol",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "One symbol.",
+            "example": "EURUSD"
+          },
+          {
+            "name": "timeframe",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "M1",
+                "M2",
+                "M3",
+                "M4",
+                "M5",
+                "M6",
+                "M10",
+                "M12",
+                "M15",
+                "M20",
+                "M30",
+                "H1",
+                "H2",
+                "H3",
+                "H4",
+                "H6",
+                "H8",
+                "H12",
+                "D1",
+                "W1",
+                "MN1"
+              ]
+            },
+            "example": "H1"
+          }
+        ],
+        "description": "Billing: 25 credits per call. Key scope: `read:metadata`.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "example": {
+                  "symbol": "EURUSD",
+                  "timeframe": "H1",
+                  "data": [
+                    {
+                      "strategy": "Bullish Gartley",
+                      "direction": "long",
+                      "trades": 42,
+                      "win_rate": 0.62,
+                      "breakeven": 0.41,
+                      "avg_r": 0.38,
+                      "ci": {
+                        "95": {
+                          "win_rate": [
+                            0.47,
+                            0.75
+                          ]
+                        }
+                      },
+                      "expected": {
+                        "r": 0.38,
+                        "pct": 0.41,
+                        "ci_r": {
+                          "95": {
+                            "boot": [
+                              0.09,
+                              0.66
+                            ],
+                            "t": [
+                              0.07,
+                              0.69
+                            ]
+                          }
+                        },
+                        "ci_pct": {
+                          "95": [
+                            0.1,
+                            0.72
+                          ]
+                        },
+                        "significant": {
+                          "90": true,
+                          "95": true,
+                          "99": false
+                        }
+                      },
+                      "significant": {
+                        "90": true,
+                        "95": true,
+                        "99": false
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error (RFC 9457 problem details)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/calendar": {
+      "get": {
+        "summary": "Economic calendar releases (when offered)",
+        "tags": [
+          "Calendar"
+        ],
+        "parameters": [
+          {
+            "name": "from",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "First day: YYYY-MM-DD, today, yesterday or tomorrow (default today).",
+            "example": "today"
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Last day, included (default: the same as from). Up to 92 days per request.",
+            "example": "tomorrow"
+          },
+          {
+            "name": "country",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Comma-separated country codes, e.g. US,EU,GB.",
+            "example": "US,EU"
+          },
+          {
+            "name": "importance",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "enum": [
+                1,
+                2,
+                3
+              ]
+            },
+            "description": "The lowest importance wanted (3 = high only).",
+            "example": 2
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Comma-separated fields to return (default: all offered).",
+            "example": "date,time,country,event,actual,consensus,previous"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10000
+            },
+            "description": "Records per page (default 500, up to 1000)."
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Value of next_cursor from the previous page."
+          }
+        ],
+        "description": "Billing: credits per record returned. Key scope: `read:metadata`.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "example": {
+                  "from": "2026-12-04",
+                  "to": "2026-12-04",
+                  "fields": [
+                    "id",
+                    "date",
+                    "time",
+                    "country",
+                    "event",
+                    "importance",
+                    "actual",
+                    "consensus",
+                    "previous"
+                  ],
+                  "data": [
+                    {
+                      "id": 81234,
+                      "date": "2026-12-04",
+                      "time": "2026-12-04T13:30:00Z",
+                      "country": "US",
+                      "event": "Non-Farm Payrolls",
+                      "importance": 3,
+                      "actual": "",
+                      "consensus": "180K",
+                      "previous": "150K"
+                    }
+                  ],
+                  "next_cursor": null
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error (RFC 9457 problem details)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/indicators": {
+      "get": {
+        "summary": "Technical indicators offered, with their parameters (when offered)",
+        "tags": [
+          "Analytics"
+        ],
+        "parameters": [],
+        "description": "Billing: free. Any valid API key.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": [
+                    {
+                      "id": "rsi",
+                      "name": "Relative Strength Index",
+                      "short": "RSI",
+                      "group": "Oscillators",
+                      "drawn": "below the price",
+                      "params": [
+                        {
+                          "key": "period",
+                          "type": "number",
+                          "default": 14,
+                          "min": 1,
+                          "max": 500,
+                          "step": 1,
+                          "description": "Period"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error (RFC 9457 problem details)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/indicator": {
+      "get": {
+        "summary": "One indicator's values per candle, as the charts draw them (when offered)",
+        "tags": [
+          "Analytics"
+        ],
+        "parameters": [
+          {
+            "name": "symbol",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "One symbol.",
+            "example": "EURUSD"
+          },
+          {
+            "name": "timeframe",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "M1",
+                "M2",
+                "M3",
+                "M4",
+                "M5",
+                "M6",
+                "M10",
+                "M12",
+                "M15",
+                "M20",
+                "M30",
+                "H1",
+                "H2",
+                "H3",
+                "H4",
+                "H6",
+                "H8",
+                "H12",
+                "D1",
+                "W1",
+                "MN1"
+              ]
+            },
+            "example": "H1"
+          },
+          {
+            "name": "id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "The indicator's id from /indicators (rsi, macd, bb, atr, ichimoku ...).",
+            "example": "rsi"
+          },
+          {
+            "name": "period",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number"
+            },
+            "description": "Any of the indicator's parameters by its key (see /indicators); left out: its default.",
+            "example": 14
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 5000
+            },
+            "description": "Newest candles returned (default 100). Earlier candles are used for the warm-up and not charged."
+          },
+          {
+            "name": "until",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "description": "Last candle (UTC, ISO 8601 or epoch ms); default: now."
+          }
+        ],
+        "description": "Billing: credits per 1,000 candles returned. Key scope: `read:ohlcv`.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "example": {
+                  "symbol": "EURUSD",
+                  "timeframe": "H1",
+                  "price_basis": "BID",
+                  "indicator": "rsi",
+                  "name": "Relative Strength Index",
+                  "params": {
+                    "period": 14,
+                    "price": "close"
+                  },
+                  "lines": [
+                    {
+                      "key": "rsi",
+                      "name": "RSI",
+                      "kind": "line",
+                      "shift": 0
+                    }
+                  ],
+                  "levels": [
+                    70,
+                    30
+                  ],
+                  "data": [
+                    {
+                      "time": "2026-12-03T09:00:00Z",
+                      "complete": true,
+                      "rsi": 54.21
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error (RFC 9457 problem details)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/screener": {
+      "get": {
+        "summary": "Screener figures for every ticker (when offered)",
+        "tags": [
+          "Analytics"
+        ],
+        "parameters": [
+          {
+            "name": "market",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Comma-separated markets: Forex, Metals, Indices, Crypto, Energies, Commodities, ETFs, Stocks.",
+            "example": "Forex,Metals"
+          },
+          {
+            "name": "symbols",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Only these tickers (comma-separated, up to 100)."
+          },
+          {
+            "name": "trend",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "up",
+                "down",
+                "mixed"
+              ]
+            },
+            "description": "Against the 50- and 200-day averages."
+          },
+          {
+            "name": "min_rsi_d1",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number"
+            },
+            "description": "min_ or max_ followed by any figure (change_1d, rsi_h1, atr_pct, from_52w_high ...).",
+            "example": 70
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "symbol, name, market or a figure; a leading - sorts high to low.",
+            "example": "-change_1d"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10000
+            },
+            "description": "Tickers per page (default 100, up to 1000)."
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Value of next_cursor from the previous page."
+          }
+        ],
+        "description": "Billing: credits per ticker returned. Key scope: `read:latest`.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "example": {
+                  "server_time": "2026-12-03T09:15:42Z",
+                  "figures_updated": "2026-12-03T09:12:00Z",
+                  "total": 1,
+                  "data": [
+                    {
+                      "symbol": "EURUSD",
+                      "name": "Euro vs US Dollar",
+                      "market": "Forex",
+                      "status": "LIVE",
+                      "price": 1.10041,
+                      "bid": 1.10041,
+                      "ask": 1.10052,
+                      "change_1h": 0.05,
+                      "change_1d": 0.21,
+                      "change_1w": -0.4,
+                      "change_1m": 1.2,
+                      "change_3m": 2.1,
+                      "change_1y": 4.5,
+                      "rsi_d1": 56.2,
+                      "rsi_h1": 61.0,
+                      "atr_pct": 0.48,
+                      "from_52w_high": -2.3,
+                      "from_52w_low": 7.9,
+                      "vs_sma50": 0.8,
+                      "vs_sma200": 1.9,
+                      "trend": "up"
+                    }
+                  ],
+                  "next_cursor": null
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error (RFC 9457 problem details)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/fundamentals": {
+      "get": {
+        "summary": "A company's income statement, balance sheet and cash flow (when offered)",
+        "tags": [
+          "Fundamentals"
+        ],
+        "parameters": [
+          {
+            "name": "symbol",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "One symbol.",
+            "example": "EURUSD"
+          },
+          {
+            "name": "period",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "annual",
+                "quarterly"
+              ]
+            },
+            "example": "annual"
+          },
+          {
+            "name": "statement",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "income, balance, cashflow or a comma-separated mix (default: all three)."
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 40
+            },
+            "description": "Newest periods (default 5)."
+          }
+        ],
+        "description": "Billing: credits per call. Key scope: `read:metadata`.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "example": {
+                  "symbol": "AAPL",
+                  "company": "Apple Inc.",
+                  "currency": "USD",
+                  "period": "annual",
+                  "fiscal_year_end": "0927",
+                  "periods": [
+                    "2024-09-28",
+                    "2025-09-27"
+                  ],
+                  "statements": {
+                    "income": [
+                      {
+                        "key": "revenue",
+                        "label": "Revenue",
+                        "unit": "currency",
+                        "values": [
+                          391035000000.0,
+                          416161000000.0
+                        ]
+                      }
+                    ]
+                  },
+                  "updated": "2026-12-03T06:10:00Z"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error (RFC 9457 problem details)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/company": {
+      "get": {
+        "summary": "A company's reference data: identifiers, sector, fiscal year and filings (when offered)",
+        "tags": [
+          "Fundamentals"
+        ],
+        "parameters": [
+          {
+            "name": "symbol",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "One symbol.",
+            "example": "EURUSD"
+          }
+        ],
+        "description": "Billing: credits per call. Key scope: `read:metadata`.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "example": {
+                  "symbol": "AAPL",
+                  "name": "Apple Inc.",
+                  "cik": "320193",
+                  "lei": null,
+                  "isin": null,
+                  "sic": "3571",
+                  "industry": "Electronic Computers",
+                  "sector": "Technology",
+                  "fiscal_year_end": "0927",
+                  "currency": "USD",
+                  "foreign_filer": false,
+                  "shares_per_listing": null,
+                  "filings": [
+                    {
+                      "form": "10-K",
+                      "filed": "2025-10-31",
+                      "period": "2025-09-27",
+                      "description": "Annual report",
+                      "url": "https://www.sec.gov/..."
+                    }
+                  ],
+                  "updated": "2026-12-03T06:10:00Z"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error (RFC 9457 problem details)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/valuation": {
+      "get": {
+        "summary": "Cash-flow (DCF) fair value, gap and verdict at the live price (when offered)",
+        "tags": [
+          "Fundamentals"
+        ],
+        "parameters": [
+          {
+            "name": "symbol",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "One symbol.",
+            "example": "EURUSD"
+          }
+        ],
+        "description": "Billing: credits per call. Key scope: `read:metadata`.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "example": {
+                  "symbol": "AAPL",
+                  "company": "Apple Inc.",
+                  "currency": "USD",
+                  "price": 231.5,
+                  "price_note": null,
+                  "fair_value": 198.2,
+                  "range": {
+                    "low": 170.1,
+                    "high": 235.9
+                  },
+                  "upside": -0.144,
+                  "verdict": "overvalued",
+                  "verdict_note": null,
+                  "implied_growth": 0.097,
+                  "inputs": {
+                    "growth": 0.06,
+                    "terminal": 0.025,
+                    "wacc": 0.089
+                  },
+                  "caution": null
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error (RFC 9457 problem details)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/free/prices/latest": {
+      "get": {
+        "summary": "Delayed prices, no key",
+        "tags": [
+          "Free tier"
+        ],
+        "parameters": [
+          {
+            "name": "symbols",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Comma-separated symbols, e.g. EURUSD,XAUUSD (up to 100).",
+            "example": "EURUSD,XAUUSD"
+          }
+        ],
+        "description": "Billing: free (fair-use limits). No API key needed.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": [
+                    {
+                      "symbol": "EURUSD",
+                      "bid": "1.12946",
+                      "ask": "1.12967",
+                      "last": null,
+                      "time": "2026-10-05T09:15:42.381Z",
+                      "status": "LIVE"
+                    }
+                  ],
+                  "unknown": [],
+                  "no_data": [],
+                  "not_in_free_tier": []
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error (RFC 9457 problem details)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/free/symbols": {
+      "get": {
+        "summary": "Free-tier symbol list, no key",
+        "tags": [
+          "Free tier"
+        ],
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "description": "Billing: free (fair-use limits). No API key needed.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": []
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error (RFC 9457 problem details)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/free/market-status": {
+      "get": {
+        "summary": "Market status, no key",
+        "tags": [
+          "Free tier"
+        ],
+        "parameters": [
+          {
+            "name": "symbols",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Comma-separated symbols, e.g. EURUSD,XAUUSD (up to 100).",
+            "example": "EURUSD,XAUUSD"
+          }
+        ],
+        "description": "Billing: free (fair-use limits). No API key needed.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": []
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error (RFC 9457 problem details)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/oracle/feeds": {
+      "get": {
+        "summary": "Oracle feeds, networks and signer (when the oracle is enabled)",
+        "tags": [
+          "Oracle"
+        ],
+        "parameters": [],
+        "description": "Billing: free. No API key needed.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "example": {
+                  "feeds": [],
+                  "networks": [],
+                  "signer": "0x…"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error (RFC 9457 problem details)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/oracle/catalog": {
+      "get": {
+        "summary": "Oracle feeds by network: asset name, category, contract, decimals (when enabled)",
+        "tags": [
+          "Oracle"
+        ],
+        "parameters": [],
+        "description": "Billing: free. No API key needed.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "example": {
+                  "networks": [
+                    {
+                      "name": "Optimism",
+                      "chain_id": 10,
+                      "testnet": false,
+                      "verifier": "0x…",
+                      "feeds": [
+                        {
+                          "symbol": "XAUUSD",
+                          "feed_id": "0x…",
+                          "asset_name": "Gold vs US Dollar",
+                          "asset_class": "metals",
+                          "price_decimals": 8,
+                          "min_sources": 1,
+                          "max_age_seconds": 60
+                        }
+                      ]
+                    }
+                  ],
+                  "feed_count": 1
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error (RFC 9457 problem details)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/oracle/report": {
+      "get": {
+        "summary": "Signed EIP-712 price reports (when the oracle is enabled)",
+        "tags": [
+          "Oracle"
+        ],
+        "parameters": [
+          {
+            "name": "symbols",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Comma-separated symbols, e.g. EURUSD,XAUUSD (up to 100).",
+            "example": "EURUSD,XAUUSD"
+          },
+          {
+            "name": "chain_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "example": 10
+          }
+        ],
+        "description": "Billing: credits per signed report. Key scope: `read:oracle`.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": [],
+                  "refused": []
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error (RFC 9457 problem details)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearer": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    },
+    "schemas": {
+      "Problem": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "status": {
+            "type": "integer"
+          },
+          "code": {
+            "type": "string",
+            "enum": [
+              "account_inactive",
+              "api_key_required",
+              "credentials_in_query",
+              "daily_limit",
+              "free_tier_busy",
+              "free_tier_disabled",
+              "free_tier_unavailable",
+              "fundamentals_pending",
+              "idempotency_key_used",
+              "idempotency_mismatch",
+              "indicators_unavailable",
+              "insufficient_balance",
+              "insufficient_scope",
+              "invalid_parameter",
+              "ip_not_allowed",
+              "key_expired",
+              "key_revoked",
+              "method_not_allowed",
+              "no_fundamentals",
+              "no_valuation",
+              "not_found",
+              "oracle_unavailable",
+              "plan_credits_used_up",
+              "plan_ended",
+              "range_too_large",
+              "rate_limited",
+              "sandbox_not_billable",
+              "site_not_allowed",
+              "source_blocked",
+              "too_many_concurrent_requests",
+              "too_many_symbols",
+              "unauthenticated",
+              "unknown_symbol"
+            ]
+          },
+          "detail": {
+            "type": "string"
+          },
+          "request_id": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "x-errors": {
+    "invalid_parameter": {
+      "status": 400,
+      "meaning": "A parameter is missing or malformed.",
+      "fix": "Check the parameter named in detail."
+    },
+    "too_many_symbols": {
+      "status": 400,
+      "meaning": "Too many symbols in one request.",
+      "fix": "Split the request (up to 100 symbols)."
+    },
+    "range_too_large": {
+      "status": 400,
+      "meaning": "The time range is too long for this endpoint.",
+      "fix": "Request shorter ranges and page."
+    },
+    "credentials_in_query": {
+      "status": 400,
+      "meaning": "The API key was sent in the URL.",
+      "fix": "Send it in the Authorization header."
+    },
+    "unauthenticated": {
+      "status": 401,
+      "meaning": "No or an invalid API key.",
+      "fix": "Send Authorization: Bearer <key>."
+    },
+    "key_revoked": {
+      "status": 401,
+      "meaning": "The API key was revoked.",
+      "fix": "Create a new key in the dashboard."
+    },
+    "key_expired": {
+      "status": 401,
+      "meaning": "The API key has expired.",
+      "fix": "Create a new key or extend it."
+    },
+    "insufficient_balance": {
+      "status": 402,
+      "meaning": "No credits left.",
+      "fix": "Top up or choose a plan."
+    },
+    "plan_credits_used_up": {
+      "status": 402,
+      "meaning": "The plan's credits for this month are used up (your balance is never used while a plan runs).",
+      "fix": "Add credits to the month or upgrade on the billing page."
+    },
+    "plan_ended": {
+      "status": 402,
+      "meaning": "The API plan has ended; the balance is not used until you choose.",
+      "fix": "Renew, pick a plan, or choose pay as you go on the billing page."
+    },
+    "insufficient_scope": {
+      "status": 403,
+      "meaning": "The key lacks the scope this endpoint needs.",
+      "fix": "Create a key with that scope."
+    },
+    "ip_not_allowed": {
+      "status": 403,
+      "meaning": "The request came from an IP the key does not allow.",
+      "fix": "Update the key's IP list."
+    },
+    "site_not_allowed": {
+      "status": 403,
+      "meaning": "The key is locked to other websites (or the call came from a program).",
+      "fix": "Add the website to the key's Websites allowed, or use a key without websites on a server."
+    },
+    "account_inactive": {
+      "status": 403,
+      "meaning": "The account is suspended or not verified.",
+      "fix": "Verify your email or contact support."
+    },
+    "sandbox_not_billable": {
+      "status": 403,
+      "meaning": "Test keys cannot call billable endpoints.",
+      "fix": "Use a live key."
+    },
+    "not_found": {
+      "status": 404,
+      "meaning": "Resource not available.",
+      "fix": "Check the URL; some features may be switched off."
+    },
+    "unknown_symbol": {
+      "status": 404,
+      "meaning": "The symbol does not exist.",
+      "fix": "Search /symbols or the ticker list."
+    },
+    "free_tier_disabled": {
+      "status": 404,
+      "meaning": "The free tier is switched off.",
+      "fix": "Use an API key."
+    },
+    "api_key_required": {
+      "status": 401,
+      "meaning": "The free tier needs a free API key.",
+      "fix": "Create a free account and a key, then send Authorization: Bearer <key>."
+    },
+    "source_blocked": {
+      "status": 403,
+      "meaning": "This website or program may not use the free tier without a key.",
+      "fix": "Create a free account and use an API key."
+    },
+    "method_not_allowed": {
+      "status": 405,
+      "meaning": "Wrong HTTP method.",
+      "fix": "Use GET."
+    },
+    "idempotency_mismatch": {
+      "status": 409,
+      "meaning": "Same Idempotency-Key reused with different parameters.",
+      "fix": "Use a new key."
+    },
+    "idempotency_key_used": {
+      "status": 409,
+      "meaning": "The Idempotency-Key was used and its answer is no longer kept (24 h, 2 MB).",
+      "fix": "Send a new key for current data."
+    },
+    "rate_limited": {
+      "status": 429,
+      "meaning": "Too many requests per minute or hour.",
+      "fix": "Wait for Retry-After; batch symbols."
+    },
+    "too_many_concurrent_requests": {
+      "status": 429,
+      "meaning": "Too many requests in parallel.",
+      "fix": "Limit concurrency."
+    },
+    "daily_limit": {
+      "status": 429,
+      "meaning": "Free-tier daily limit reached.",
+      "fix": "Retry tomorrow or use an API key."
+    },
+    "no_fundamentals": {
+      "status": 404,
+      "meaning": "No company fundamentals for this ticker (stocks only).",
+      "fix": "Check the ticker."
+    },
+    "fundamentals_pending": {
+      "status": 404,
+      "meaning": "The company's filings are being fetched.",
+      "fix": "Retry after a minute."
+    },
+    "no_valuation": {
+      "status": 404,
+      "meaning": "No valuation for this company.",
+      "fix": "See the reason in the detail."
+    },
+    "indicators_unavailable": {
+      "status": 503,
+      "meaning": "The indicator engine is busy or restarting.",
+      "fix": "Retry after a few seconds."
+    },
+    "oracle_unavailable": {
+      "status": 503,
+      "meaning": "The oracle signing service is temporarily unavailable.",
+      "fix": "Retry with back-off."
+    },
+    "free_tier_unavailable": {
+      "status": 503,
+      "meaning": "The free tier is temporarily unavailable.",
+      "fix": "Retry later."
+    },
+    "free_tier_busy": {
+      "status": 503,
+      "meaning": "The free tier is busy.",
+      "fix": "Retry later or use an API key."
+    }
+  }
+}

@@ -18,3 +18,13 @@ Streaming runs on your server: browsers cannot send the key header, and API keys
 
 `package.json` is ready for publishing to npm as `@marketapi/client` later (`npm publish --access public`).
 Until then, install it by downloading the file as above.
+
+Version 1.1 adds the economic calendar, technical indicators, the screener, company fundamentals, the company
+profile and the valuation, and live candles in the stream:
+
+```js
+await api.calendar({ from: "today", to: "tomorrow", countries: ["US"], importance: 3 });
+await api.indicator("EURUSD", "H1", "rsi", { params: { period: 14 }, limit: 50 });
+for await (const row of api.screener({ market: ["Forex"], filters: { min_rsi_d1: 70 } })) console.log(row.symbol);
+await api.fundamentals("AAPL", { statement: "income" }); await api.company("AAPL"); await api.valuation("AAPL");
+```

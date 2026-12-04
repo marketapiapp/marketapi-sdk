@@ -1,0 +1,904 @@
+{
+  "info": {
+    "name": "MarketAPI (Market Data API) 1.1.0",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Every endpoint of the Market Data API. Set the apiKey variable to your key from https://app.marketapi.app/dashboard/keys (free account). The Free tier folder needs no key."
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://api.marketapi.app/v1"
+    },
+    {
+      "key": "apiKey",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "General",
+      "item": [
+        {
+          "name": "Service status",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "status"
+              ],
+              "query": []
+            }
+          }
+        },
+        {
+          "name": "This API description (OpenAPI 3.1)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/openapi.json",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "openapi.json"
+              ],
+              "query": []
+            }
+          }
+        },
+        {
+          "name": "Postman collection",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/postman.json",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "postman.json"
+              ],
+              "query": []
+            }
+          }
+        },
+        {
+          "name": "Your balance, plan and limits",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/account",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "account"
+              ],
+              "query": []
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{apiKey}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Credits a request would cost",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/cost-preview",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "cost-preview"
+              ],
+              "query": [
+                {
+                  "key": "endpoint",
+                  "value": "bars",
+                  "disabled": false
+                },
+                {
+                  "key": "symbol",
+                  "value": "EURUSD",
+                  "disabled": true
+                },
+                {
+                  "key": "from",
+                  "value": "2026-09-01T00:00:00Z",
+                  "disabled": true
+                },
+                {
+                  "key": "to",
+                  "value": "2026-09-02T00:00:00Z",
+                  "disabled": true
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{apiKey}}"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Symbols",
+      "item": [
+        {
+          "name": "Search the symbol list",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/symbols",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "symbols"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "EUR",
+                  "disabled": true
+                },
+                {
+                  "key": "asset_class",
+                  "value": "forex",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "cursor",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{apiKey}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "One symbol's specification",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/symbols/:canonical",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "symbols",
+                ":canonical"
+              ],
+              "query": []
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{apiKey}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Specification change history",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/symbols/:canonical/properties/history",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "symbols",
+                ":canonical",
+                "properties",
+                "history"
+              ],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "cursor",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{apiKey}}"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Prices",
+      "item": [
+        {
+          "name": "Market status per symbol",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/market-status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "market-status"
+              ],
+              "query": [
+                {
+                  "key": "symbols",
+                  "value": "EURUSD,XAUUSD",
+                  "disabled": false
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{apiKey}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Latest bid/ask",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/prices/latest",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "prices",
+                "latest"
+              ],
+              "query": [
+                {
+                  "key": "symbols",
+                  "value": "EURUSD,XAUUSD",
+                  "disabled": false
+                },
+                {
+                  "key": "require_live",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{apiKey}}"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "History",
+      "item": [
+        {
+          "name": "Historical OHLC candles",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/bars",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "bars"
+              ],
+              "query": [
+                {
+                  "key": "symbol",
+                  "value": "EURUSD",
+                  "disabled": false
+                },
+                {
+                  "key": "timeframe",
+                  "value": "H1",
+                  "disabled": false
+                },
+                {
+                  "key": "from",
+                  "value": "2026-09-01T00:00:00Z",
+                  "disabled": false
+                },
+                {
+                  "key": "to",
+                  "value": "2026-09-02T00:00:00Z",
+                  "disabled": false
+                },
+                {
+                  "key": "limit",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "cursor",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{apiKey}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Historical ticks",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/ticks",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "ticks"
+              ],
+              "query": [
+                {
+                  "key": "symbol",
+                  "value": "EURUSD",
+                  "disabled": false
+                },
+                {
+                  "key": "from",
+                  "value": "2026-09-01T00:00:00Z",
+                  "disabled": false
+                },
+                {
+                  "key": "to",
+                  "value": "2026-09-02T00:00:00Z",
+                  "disabled": false
+                },
+                {
+                  "key": "limit",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "cursor",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{apiKey}}"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Analytics",
+      "item": [
+        {
+          "name": "Pattern strategy statistics",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/patterns/stats",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "patterns",
+                "stats"
+              ],
+              "query": [
+                {
+                  "key": "symbol",
+                  "value": "EURUSD",
+                  "disabled": false
+                },
+                {
+                  "key": "timeframe",
+                  "value": "H1",
+                  "disabled": false
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{apiKey}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Technical indicators offered, with their parameters (when offered)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/indicators",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "indicators"
+              ],
+              "query": []
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{apiKey}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "One indicator's values per candle, as the charts draw them (when offered)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/indicator",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "indicator"
+              ],
+              "query": [
+                {
+                  "key": "symbol",
+                  "value": "EURUSD",
+                  "disabled": false
+                },
+                {
+                  "key": "timeframe",
+                  "value": "H1",
+                  "disabled": false
+                },
+                {
+                  "key": "id",
+                  "value": "rsi",
+                  "disabled": false
+                },
+                {
+                  "key": "period",
+                  "value": "14",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "until",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{apiKey}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Screener figures for every ticker (when offered)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/screener",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "screener"
+              ],
+              "query": [
+                {
+                  "key": "market",
+                  "value": "Forex,Metals",
+                  "disabled": true
+                },
+                {
+                  "key": "symbols",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "trend",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "min_rsi_d1",
+                  "value": "70",
+                  "disabled": true
+                },
+                {
+                  "key": "sort",
+                  "value": "-change_1d",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "cursor",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{apiKey}}"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Calendar",
+      "item": [
+        {
+          "name": "Economic calendar releases (when offered)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/calendar",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "calendar"
+              ],
+              "query": [
+                {
+                  "key": "from",
+                  "value": "today",
+                  "disabled": true
+                },
+                {
+                  "key": "to",
+                  "value": "tomorrow",
+                  "disabled": true
+                },
+                {
+                  "key": "country",
+                  "value": "US,EU",
+                  "disabled": true
+                },
+                {
+                  "key": "importance",
+                  "value": "2",
+                  "disabled": true
+                },
+                {
+                  "key": "fields",
+                  "value": "date,time,country,event,actual,consensus,previous",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "cursor",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{apiKey}}"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Fundamentals",
+      "item": [
+        {
+          "name": "A company's income statement, balance sheet and cash flow (when offered)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/fundamentals",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "fundamentals"
+              ],
+              "query": [
+                {
+                  "key": "symbol",
+                  "value": "EURUSD",
+                  "disabled": false
+                },
+                {
+                  "key": "period",
+                  "value": "annual",
+                  "disabled": true
+                },
+                {
+                  "key": "statement",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{apiKey}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "A company's reference data: identifiers, sector, fiscal year and filings (when offered)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/company",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "company"
+              ],
+              "query": [
+                {
+                  "key": "symbol",
+                  "value": "EURUSD",
+                  "disabled": false
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{apiKey}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Cash-flow (DCF) fair value, gap and verdict at the live price (when offered)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/valuation",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "valuation"
+              ],
+              "query": [
+                {
+                  "key": "symbol",
+                  "value": "EURUSD",
+                  "disabled": false
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{apiKey}}"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Free tier",
+      "item": [
+        {
+          "name": "Delayed prices, no key",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/free/prices/latest",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "free",
+                "prices",
+                "latest"
+              ],
+              "query": [
+                {
+                  "key": "symbols",
+                  "value": "EURUSD,XAUUSD",
+                  "disabled": false
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Free-tier symbol list, no key",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/free/symbols",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "free",
+                "symbols"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Market status, no key",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/free/market-status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "free",
+                "market-status"
+              ],
+              "query": [
+                {
+                  "key": "symbols",
+                  "value": "EURUSD,XAUUSD",
+                  "disabled": false
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Oracle",
+      "item": [
+        {
+          "name": "Oracle feeds, networks and signer (when the oracle is enabled)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/oracle/feeds",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "oracle",
+                "feeds"
+              ],
+              "query": []
+            }
+          }
+        },
+        {
+          "name": "Oracle feeds by network: asset name, category, contract, decimals (when enabled)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/oracle/catalog",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "oracle",
+                "catalog"
+              ],
+              "query": []
+            }
+          }
+        },
+        {
+          "name": "Signed EIP-712 price reports (when the oracle is enabled)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/oracle/report",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "oracle",
+                "report"
+              ],
+              "query": [
+                {
+                  "key": "symbols",
+                  "value": "EURUSD,XAUUSD",
+                  "disabled": false
+                },
+                {
+                  "key": "chain_id",
+                  "value": "10",
+                  "disabled": false
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{apiKey}}"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

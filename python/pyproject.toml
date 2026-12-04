@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "marketapi"
-version = "1.0.0"
+version = "1.1.0"
 description = "Python client for the Market Data API: real-time and historical forex, metals, indices and stock prices"
 readme = "README.md"
 requires-python = ">=3.9"

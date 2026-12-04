@@ -1,6 +1,6 @@
 {
   "name": "@marketapi/client",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "JavaScript client for the Market Data API: real-time and historical forex, metals, indices and stock prices",
   "type": "module",
   "main": "marketapi.mjs",
