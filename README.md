@@ -20,7 +20,7 @@ Official clients and tools for **[MarketAPI](https://app.marketapi.app)**: real-
 
 | Folder | What it is |
 | --- | --- |
-| [python](python/) | Python client, one file, standard library only (Python 3.9+) |
+| [python](python/) | Python client, command line tool and MCP bridge: `pip install marketapi-app` ([PyPI](https://pypi.org/project/marketapi-app/)) |
 | [javascript](javascript/) | JavaScript client, one ES module, no dependencies (Node 18+ and browsers) |
 | [go](go/) | Go client, one file, standard library only |
 | [java](java/) | Java client, one file, Java 11+ `java.net.http` |
@@ -59,8 +59,8 @@ curl "https://api.marketapi.app/v1/free/prices/latest?symbols=EURUSD,XAUUSD"
 ### Python
 
 ```bash
-curl -O https://app.marketapi.app/sdk/marketapi.py
-pip install websockets   # only for the live stream
+pip install marketapi-app                    # standard library only (Python 3.9+)
+pip install "marketapi-app[pandas,stream]"   # + DataFrames and the live stream
 ```
 
 ```python
@@ -69,6 +69,8 @@ from marketapi import MarketAPI, MarketAPIError
 api = MarketAPI("YOUR_API_KEY")
 
 print(api.latest(["EURUSD", "XAUUSD"]))                       # live quotes
+print(api.price("XAUUSD"))                                     # exact mid price (Decimal)
+df = api.bars_df("XAUUSD", "D1", "2015-01-01", "2026-01-01")   # pandas DataFrame
 
 for bar in api.bars("EURUSD", "D1", "2025-01-01", "2026-01-01"):
     print(bar["time"], bar["close"])                           # daily candles, paged for you

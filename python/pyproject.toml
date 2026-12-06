@@ -1,16 +1,45 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "marketapi"
-version = "1.1.0"
-description = "Python client for the Market Data API: real-time and historical forex, metals, indices and stock prices"
+name = "marketapi-app"
+version = "1.2.0"
+description = "Live and historical prices for forex, gold, indices, stocks, crypto and commodities: the official MarketAPI client, CLI and MCP bridge"
 readme = "README.md"
 requires-python = ">=3.9"
-license = {text = "MIT"}
-keywords = ["market data", "forex api", "stock price api", "ohlc", "real-time prices", "historical data"]
-optional-dependencies = {stream = ["websockets>=12"]}
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "MarketAPI", email = "team@marketapi.app" }]
+keywords = ["market data", "forex api", "gold price api", "stock price api", "ohlc", "historical data",
+            "real-time prices", "crypto prices", "mcp", "trading"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Financial and Insurance Industry",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Office/Business :: Financial :: Investment",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+dependencies = []
+
+[project.optional-dependencies]
+pandas = ["pandas>=1.5"]
+stream = ["websockets>=12"]
+all = ["pandas>=1.5", "websockets>=12"]
+
+[project.scripts]
+marketapi = "marketapi:main"
+marketapi-mcp = "marketapi_mcp:main"
+
+[project.urls]
+Homepage = "https://marketapi.app"
+Documentation = "https://app.marketapi.app/docs"
+"API reference" = "https://app.marketapi.app/developers"
+Pricing = "https://app.marketapi.app/pricing"
+Changelog = "https://app.marketapi.app/changelog"
 
 [tool.setuptools]
-py-modules = ["marketapi"]
+py-modules = ["marketapi", "marketapi_mcp"]
