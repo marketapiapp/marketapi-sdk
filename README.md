@@ -1,4 +1,4 @@
-# MarketAPI SDKs (Python and JavaScript)
+# MarketAPI SDKs: Python, JavaScript, Java, C#, Go, Google Sheets and Excel
 
 Official clients for [MarketAPI](https://app.marketapi.app/?utm_source=github&utm_medium=listing&utm_campaign=sdk-repo&utm_content=home): live and historical prices for **forex, gold and other metals, indices, stocks and more**, from one simple REST API.
 
@@ -8,6 +8,7 @@ Official clients for [MarketAPI](https://app.marketapi.app/?utm_source=github&ut
 - **Live stream** over WebSocket
 - **On-chain oracle**: signed prices that smart contracts can verify
 - **AI assistants**: a built-in MCP server for Claude, Cursor and others
+- **Every client is one file** with no dependencies beyond the language's standard library
 - **Free credits** on sign-up, then pay as you go or a monthly plan: [pricing](https://app.marketapi.app/pricing?utm_source=github&utm_medium=listing&utm_campaign=sdk-repo&utm_content=pricing)
 
 Get a free API key: [app.marketapi.app/signup](https://app.marketapi.app/signup?utm_source=github&utm_medium=listing&utm_campaign=sdk-repo&utm_content=signup)
@@ -65,8 +66,76 @@ for await (const bar of api.bars("EURUSD", "D1", "2024-01-01", "2026-01-01")) co
 
 More in [javascript/README.md](javascript/README.md).
 
-Both clients raise `MarketAPIError` (status, code, detail, request id) and retry rate limits and short server
-outages automatically. Keep your API key on your server: never put it in a web page.
+## Java
+
+Java 11+, standard library only. Save [`java/MarketAPI.java`](java/MarketAPI.java) as `marketapi/MarketAPI.java` in your
+source folder:
+
+```java
+import marketapi.MarketAPI;
+
+MarketAPI api = new MarketAPI(System.getenv("MARKETAPI_KEY"));
+var quotes = api.latest(List.of("EURUSD", "XAUUSD"));
+api.bars("EURUSD", "H1", "2026-09-01", "2026-09-08", bar -> {      // every page, one candle at a time
+    System.out.println(bar.get("time") + " " + bar.get("close"));
+    return true;                                                   // false stops early
+});
+```
+
+Numbers arrive as `BigDecimal`, exact and never rounded.
+
+## C# / .NET
+
+.NET 6+, standard library only. Add [`csharp/MarketAPI.cs`](csharp/MarketAPI.cs) to your project:
+
+```csharp
+using MarketApi;
+
+var api = new MarketAPI(Environment.GetEnvironmentVariable("MARKETAPI_KEY"));
+foreach (var q in await api.LatestAsync(new[] { "EURUSD", "XAUUSD" }))
+    Console.WriteLine($"{q.GetProperty("symbol")} {q.GetProperty("bid")}");
+await foreach (var bar in api.BarsAsync("EURUSD", "H1", "2026-09-01", "2026-09-08"))
+    Console.WriteLine($"{bar.GetProperty("time")} {bar.GetProperty("close")}");
+```
+
+Read prices with `GetDecimal()` for exact values.
+
+## Go
+
+Go 1.21+, standard library only. Copy [`go/marketapi.go`](go/marketapi.go) into a `marketapi` package:
+
+```go
+api := marketapi.New(os.Getenv("MARKETAPI_KEY"))
+quotes, err := api.Latest(ctx, []string{"EURUSD", "XAUUSD"})
+err = api.Bars(ctx, "EURUSD", "H1", "2026-09-01", "2026-09-08", func(bar marketapi.Row) error {
+    fmt.Println(bar["time"], bar["close"])
+    return nil
+})
+```
+
+Call `UseNumber()` to keep prices as exact decimal strings.
+
+## Google Sheets and Excel
+
+**Google Sheets:** open Extensions › Apps Script, paste [`sheets/marketapi.gs`](sheets/marketapi.gs), save and reload
+the sheet, then choose MarketAPI › Set API key. Then use formulas such as:
+
+```
+=MARKETAPI_PRICE("EURUSD")
+=MARKETAPI_PRICES(A2:A20)
+=MARKETAPI_BARS("EURUSD", "D1", "2026-01-01", "2026-03-31")
+=MARKETAPI_CALENDAR("today", "tomorrow", "US", 3)
+```
+
+**Excel (Power Query):** [`sheets/marketapi.pq`](sheets/marketapi.pq) has two ready queries, latest prices and
+candles. Its first lines explain the three steps: name a cell ApiKey, paste a query into a Blank Query, then Close &
+Load.
+
+Results are cached briefly, so recalculating a sheet doesn't use credits again and again. Give each shared
+spreadsheet its own API key, because anyone who can edit the file can read it.
+
+The Python, JavaScript, Java, C# and Go clients report API errors with their status, code, detail and request id,
+and retry rate limits and short server outages automatically. Keep your API key on your server: never put it in a web page.
 
 ## AI assistants (MCP)
 
