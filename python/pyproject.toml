@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "marketapi-app"
-version = "1.2.0"
+version = "1.2.1"
 description = "Live and historical prices for forex, gold, indices, stocks, crypto and commodities: the official MarketAPI client, CLI and MCP bridge"
 readme = "README.md"
 requires-python = ">=3.9"
@@ -36,10 +36,10 @@ marketapi-mcp = "marketapi_mcp:main"
 
 [project.urls]
 Homepage = "https://marketapi.app"
-Documentation = "https://app.marketapi.app/docs"
-"API reference" = "https://app.marketapi.app/developers"
-Pricing = "https://app.marketapi.app/pricing"
-Changelog = "https://app.marketapi.app/changelog"
+Documentation = "https://app.marketapi.app/docs?utm_source=pypi&utm_medium=listing&utm_campaign=python-sdk&utm_content=docs"
+"API reference" = "https://app.marketapi.app/developers?utm_source=pypi&utm_medium=listing&utm_campaign=python-sdk&utm_content=developers"
+Pricing = "https://app.marketapi.app/pricing?utm_source=pypi&utm_medium=listing&utm_campaign=python-sdk&utm_content=pricing"
+Changelog = "https://app.marketapi.app/changelog?utm_source=pypi&utm_medium=listing&utm_campaign=python-sdk&utm_content=changelog"
 
 [tool.setuptools]
 py-modules = ["marketapi", "marketapi_mcp"]

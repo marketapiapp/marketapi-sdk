@@ -8,7 +8,7 @@ and a bridge for AI assistants (MCP).
 - **Exact prices**: quotes arrive as strings with the ticker's own digits; `price()` returns a `Decimal`
 - **History made easy**: candles from 1 minute to 1 month and every tick, paged for you
 - **Reliable**: rate limits and short outages are retried automatically, waiting as the server asks
-- **Pay as you go or monthly plans**, with free credits on sign-up: [pricing](https://app.marketapi.app/pricing)
+- **Pay as you go or monthly plans**, with free credits on sign-up: [pricing](https://app.marketapi.app/pricing?utm_source=sdk-readme&utm_medium=listing&utm_campaign=python-sdk&utm_content=pricing)
 
 ```bash
 pip install marketapi-app            # the client and the `marketapi` command
@@ -16,7 +16,7 @@ pip install "marketapi-app[pandas]"  # + DataFrames
 pip install "marketapi-app[stream]"  # + the live stream
 ```
 
-Get a free API key at [app.marketapi.app](https://app.marketapi.app/signup), then:
+Get a free API key at [app.marketapi.app](https://app.marketapi.app/signup?utm_source=sdk-readme&utm_medium=listing&utm_campaign=python-sdk&utm_content=signup), then:
 
 ```python
 from marketapi import MarketAPI
@@ -140,10 +140,10 @@ comes with this package.
 
 ## Links
 
-[Documentation](https://app.marketapi.app/docs) ·
-[API reference and OpenAPI](https://app.marketapi.app/developers) ·
-[Pricing](https://app.marketapi.app/pricing) ·
-[Changelog](https://app.marketapi.app/changelog) ·
+[Documentation](https://app.marketapi.app/docs?utm_source=sdk-readme&utm_medium=listing&utm_campaign=python-sdk&utm_content=docs) ·
+[API reference and OpenAPI](https://app.marketapi.app/developers?utm_source=sdk-readme&utm_medium=listing&utm_campaign=python-sdk&utm_content=developers) ·
+[Pricing](https://app.marketapi.app/pricing?utm_source=sdk-readme&utm_medium=listing&utm_campaign=python-sdk&utm_content=pricing) ·
+[Changelog](https://app.marketapi.app/changelog?utm_source=sdk-readme&utm_medium=listing&utm_campaign=python-sdk&utm_content=changelog) ·
 Support: team@marketapi.app
 
 MIT licence.

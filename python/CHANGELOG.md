@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.2.1 (2026-12)
+- Links to the website in the README and on PyPI now say where the visit came from.
+
 ## 1.2.0 (2026-12)
 - Published on PyPI as `marketapi-app` (import `marketapi`).
 - `price()` (exact mid price as `Decimal`) and `quote()` for one ticker.

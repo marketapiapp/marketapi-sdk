@@ -17,7 +17,7 @@ import urllib.request
 try:
     from marketapi import DEFAULT_BASE, __version__
 except ImportError:  # pragma: no cover - run as a lone file
-    DEFAULT_BASE, __version__ = "https://api.marketapi.app/v1", "1.2.0"
+    DEFAULT_BASE, __version__ = "https://api.marketapi.app/v1", "1.2.1"
 
 
 def _error(mid, code: int, text: str) -> dict:
@@ -57,7 +57,7 @@ def forward(line: str, url: str, key: str, timeout: float = 60) -> str | None:
 def main() -> int:
     key = os.environ.get("MARKETAPI_KEY", "").strip()
     if not key:
-        print("marketapi-mcp: set MARKETAPI_KEY to your MarketAPI key (https://app.marketapi.app/dashboard/keys)",
+        print("marketapi-mcp: set MARKETAPI_KEY to your MarketAPI key (https://app.marketapi.app/dashboard/keys?utm_source=mcp&utm_medium=tool&utm_campaign=mcp-server)",
               file=sys.stderr)
         return 2
     url = (os.environ.get("MARKETAPI_BASE_URL") or DEFAULT_BASE).rstrip("/") + "/mcp"
