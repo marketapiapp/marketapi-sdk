@@ -27,7 +27,7 @@ import urllib.request
 from decimal import Decimal
 from typing import Any, Iterable, Iterator
 
-__version__ = "1.2.1"
+__version__ = "1.2.2"
 __all__ = ["MarketAPI", "MarketAPIError", "DEFAULT_BASE", "TIMEFRAMES", "__version__"]
 DEFAULT_BASE = "https://api.marketapi.app/v1"
 TIMEFRAMES = ("M1", "M5", "M15", "M30", "H1", "H4", "D1", "W1", "MN1")

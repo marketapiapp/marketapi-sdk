@@ -1,0 +1,31 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.marketapiapp/marketapi",
+  "title": "MarketAPI",
+  "description": "Live and historical forex, metals, index and stock prices, market status and economic calendar.",
+  "websiteUrl": "https://app.marketapi.app/developers?utm_source=mcp-registry&utm_medium=listing&utm_campaign=mcp-registry",
+  "repository": {
+    "url": "https://github.com/marketapiapp/marketapi-sdk",
+    "source": "github"
+  },
+  "version": "1.2.2",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "marketapi-app",
+      "version": "1.2.2",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "MARKETAPI_KEY",
+          "description": "Your MarketAPI key (free at https://app.marketapi.app/signup)",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

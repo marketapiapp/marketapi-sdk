@@ -1,0 +1,4 @@
+[console_scripts]
+marketapi = marketapi:main
+marketapi-app = marketapi_mcp:main
+marketapi-mcp = marketapi_mcp:main

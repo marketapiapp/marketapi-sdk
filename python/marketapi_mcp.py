@@ -17,7 +17,7 @@ import urllib.request
 try:
     from marketapi import DEFAULT_BASE, __version__
 except ImportError:  # pragma: no cover - run as a lone file
-    DEFAULT_BASE, __version__ = "https://api.marketapi.app/v1", "1.2.1"
+    DEFAULT_BASE, __version__ = "https://api.marketapi.app/v1", "1.2.2"
 
 
 def _error(mid, code: int, text: str) -> dict:

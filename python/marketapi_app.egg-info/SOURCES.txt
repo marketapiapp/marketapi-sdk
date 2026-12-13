@@ -1,0 +1,11 @@
+LICENSE
+README.md
+marketapi.py
+marketapi_mcp.py
+pyproject.toml
+marketapi_app.egg-info/PKG-INFO
+marketapi_app.egg-info/SOURCES.txt
+marketapi_app.egg-info/dependency_links.txt
+marketapi_app.egg-info/entry_points.txt
+marketapi_app.egg-info/requires.txt
+marketapi_app.egg-info/top_level.txt

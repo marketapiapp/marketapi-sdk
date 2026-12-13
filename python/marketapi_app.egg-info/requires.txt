@@ -1,0 +1,10 @@
+
+[all]
+pandas>=1.5
+websockets>=12
+
+[pandas]
+pandas>=1.5
+
+[stream]
+websockets>=12

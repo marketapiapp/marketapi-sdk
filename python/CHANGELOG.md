@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.2.2 (2026-12)
+- Listed in the official MCP Registry: `uvx marketapi-app` now starts the MCP server too.
+
 ## 1.2.1 (2026-12)
 - Links to the website in the README and on PyPI now say where the visit came from.
 

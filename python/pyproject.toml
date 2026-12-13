@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "marketapi-app"
-version = "1.2.1"
+version = "1.2.2"
 description = "Live and historical prices for forex, gold, indices, stocks, crypto and commodities: the official MarketAPI client, CLI and MCP bridge"
 readme = "README.md"
 requires-python = ">=3.9"
@@ -33,6 +33,7 @@ all = ["pandas>=1.5", "websockets>=12"]
 [project.scripts]
 marketapi = "marketapi:main"
 marketapi-mcp = "marketapi_mcp:main"
+marketapi-app = "marketapi_mcp:main"      # `uvx marketapi-app` starts the MCP server (the MCP Registry runs it this way)
 
 [project.urls]
 Homepage = "https://marketapi.app"

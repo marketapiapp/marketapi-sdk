@@ -1,5 +1,7 @@
 # MarketAPI for Python
 
+<!-- mcp-name: io.github.marketapiapp/marketapi -->
+
 Live and historical prices for **forex, gold and other metals, indices, stocks, crypto and commodities**, from one
 simple API. This is the official Python client of [MarketAPI](https://marketapi.app): a library, a command-line tool
 and a bridge for AI assistants (MCP).
