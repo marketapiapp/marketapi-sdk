@@ -163,6 +163,10 @@ Signed forex, gold, index and stock prices for smart contracts. Your backend fet
 expiry, chain and circuit breaker. Every report includes the market status, so a contract can tell a weekend from a
 crash. Details: [oracle](https://app.marketapi.app/oracle?utm_source=github&utm_medium=listing&utm_campaign=sdk-repo&utm_content=oracle) ·
 [oracle documentation](https://app.marketapi.app/docs/oracle?utm_source=github&utm_medium=listing&utm_campaign=sdk-repo&utm_content=oracle-docs).
+crash. Details: [oracle](https://app.marketapi.app/oracle?utm_source=github&utm_medium=listing&utm_campaign=sdk-repo&utm_content=oracle) ·
+[oracle documentation](https://app.marketapi.app/docs/oracle?utm_source=github&utm_medium=listing&utm_campaign=sdk-repo&utm_content=oracle-docs).
+
+Contracts, ABI and examples (Solidity consumer, ethers.js script): see [oracle/](oracle/).
 
 ## Links
 
