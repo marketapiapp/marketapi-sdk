@@ -1,0 +1,16 @@
+[
+ "function submit((bytes32 feedId,int256 price,uint64 timestamp,uint64 validUntil,uint8 marketStatus,uint32 spreadBps) r, bytes sig) returns (bool updated)",
+ "function submitBatch((bytes32 feedId,int256 price,uint64 timestamp,uint64 validUntil,uint8 marketStatus,uint32 spreadBps)[] rs, bytes[] sigs) returns (uint256 updated)",
+ "function getPriceNoOlderThan(bytes32 feedId, uint256 maxAge) view returns (int256 price, uint64 timestamp)",
+ "function getPrice(bytes32 feedId) view returns (int256 price, uint64 timestamp, uint8 marketStatus, uint32 spreadBps)",
+ "function latestReport(bytes32 feedId) view returns (int256 price, uint64 timestamp, uint8 marketStatus, uint32 spreadBps, uint32 maxDeviationBps, bool tripped)",
+ "function isMarketOpen(bytes32 feedId) view returns (bool)",
+ "function verify((bytes32 feedId,int256 price,uint64 timestamp,uint64 validUntil,uint8 marketStatus,uint32 spreadBps) r, bytes sig) view returns (bool)",
+ "function DECIMALS() view returns (uint8)",
+ "event PriceUpdated(bytes32 indexed feedId, int256 price, uint64 timestamp, uint8 marketStatus, uint32 spreadBps, address indexed submitter)",
+ "event CircuitBreakerTripped(bytes32 indexed feedId, int256 storedPrice, int256 rejectedPrice, uint256 deviationBps)",
+ "error MarketNotOpen(uint8 marketStatus)",
+ "error PriceTooOld(uint256 age, uint256 maxAge)",
+ "error FeedTripped(bytes32 feedId)",
+ "error NoPrice()"
+]
